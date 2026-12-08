@@ -8,8 +8,8 @@ from pathlib import Path
 
 import pytest
 
-from praemissa_kuleshov_logos_graph import cli
-from praemissa_kuleshov_logos_graph.mcp_server import PROTOCOL_VERSION, serve_stdio
+from praemissa import cli
+from praemissa.mcp_server import PROTOCOL_VERSION, serve_stdio
 
 
 def test_cli_all_subcommands(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:

@@ -1,4 +1,4 @@
-"""Command-line interface for praemissa-kuleshov-logos-graph."""
+"""Command-line interface for praemissa."""
 
 from __future__ import annotations
 
@@ -7,8 +7,8 @@ import json
 import sys
 from pathlib import Path
 
-from praemissa_kuleshov_logos_graph import __version__
-from praemissa_kuleshov_logos_graph.engine import (
+from praemissa import __version__
+from praemissa.engine import (
     analyze_kuleshov_montage,
     detect_signature_contradictions,
     lint_logos_enthymemes,
@@ -18,7 +18,7 @@ from praemissa_kuleshov_logos_graph.engine import (
 
 def _build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
-        prog="praemissa-kuleshov-logos-graph",
+        prog="praemissa",
         description="BWI Reasoning & Rhetoric Suite (Praemissa DAG, Montage, Signature, Logos)",
     )
     parser.add_argument("--version", action="version", version=f"%(prog)s {__version__}")
@@ -45,7 +45,7 @@ def _build_parser() -> argparse.ArgumentParser:
 
 
 def main(argv: list[str] | None = None) -> int:
-    """Entry point for praemissa-kuleshov-logos-graph CLI."""
+    """Entry point for praemissa CLI."""
     parser = _build_parser()
     args = parser.parse_args(argv)
 
@@ -54,7 +54,7 @@ def main(argv: list[str] | None = None) -> int:
         if args.as_json:
             print(json.dumps(payload))
         else:
-            print(f"praemissa-kuleshov-logos-graph {__version__} OK")
+            print(f"praemissa {__version__} OK")
         return 0
 
     if args.command == "cascade":

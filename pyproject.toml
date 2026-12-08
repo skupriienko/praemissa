@@ -3,9 +3,9 @@ requires = ["setuptools>=61.0"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "praemissa-kuleshov-logos-graph"
-version = "1.0.0"
-description = "Zero-dependency BWI Reasoning & Rhetoric Suite: Praemissa assumption-DAG invalidation cascade, Kuleshov Montage transition analyzer, Signature contradiction detector, and Logos enthymeme linter"
+name = "praemissa"
+version = "1.0.1"
+description = "Detect hidden logic failures before they ship: assumption-DAG invalidation cascades, Kuleshov rhetorical montage analysis, cross-paragraph contradiction detection, and Logos enthymeme linting."
 readme = "README.md"
 authors = [
   { name = "Serhii Kupriienko", email = "61395455+skupriienko@users.noreply.github.com" }
@@ -38,20 +38,20 @@ classifiers = [
 dependencies = []
 
 [project.scripts]
-praemissa-kuleshov-logos-graph = "praemissa_kuleshov_logos_graph.cli:main"
-praemissa-kuleshov-logos-graph-mcp = "praemissa_kuleshov_logos_graph.mcp_server:main"
+praemissa = "praemissa.cli:main"
+praemissa-mcp = "praemissa.mcp_server:main"
 
 [project.urls]
 Homepage = "https://skupriienko.github.io/"
-Repository = "https://github.com/skupriienko/praemissa-kuleshov-logos-graph"
+Repository = "https://github.com/skupriienko/praemissa"
 Interactive_Lab = "https://skupriienko.github.io/#ai-lab"
-Issues = "https://github.com/skupriienko/praemissa-kuleshov-logos-graph/issues"
+Issues = "https://github.com/skupriienko/praemissa/issues"
 
 [tool.setuptools.packages.find]
 where = ["src"]
 
 [tool.setuptools.package-data]
-praemissa_kuleshov_logos_graph = ["py.typed"]
+praemissa = ["py.typed"]
 
 [tool.pytest.ini_options]
 minversion = "8.0"
@@ -74,3 +74,7 @@ python_version = "3.11"
 strict = true
 warn_unused_configs = true
 disallow_untyped_defs = true
+
+[tool.mutmut]
+paths_to_mutate = ["src/praemissa"]
+tests_dir = ["tests"]

@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from praemissa_kuleshov_logos_graph.engine import analyze_kuleshov_montage, run_praemissa_cascade
+from praemissa.engine import analyze_kuleshov_montage, run_praemissa_cascade
 
 
 def test_property_invalidated_plus_surviving_equals_all_nodes() -> None:

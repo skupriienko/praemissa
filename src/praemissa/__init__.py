@@ -2,14 +2,14 @@
 
 from __future__ import annotations
 
-from praemissa_kuleshov_logos_graph.engine import (
+from praemissa.engine import (
     analyze_kuleshov_montage,
     detect_signature_contradictions,
     lint_logos_enthymemes,
     run_praemissa_cascade,
 )
-from praemissa_kuleshov_logos_graph.license_guard import LicenseStatus, check_license
-from praemissa_kuleshov_logos_graph.models import (
+from praemissa.license_guard import LicenseStatus, check_license
+from praemissa.models import (
     CascadeResult,
     ContradictionReport,
     EnthymemeReport,
@@ -19,7 +19,7 @@ from praemissa_kuleshov_logos_graph.models import (
     Severity,
 )
 
-__version__ = "1.0.0"
+__version__ = "1.0.1"
 
 __all__ = [
     "CascadeResult",

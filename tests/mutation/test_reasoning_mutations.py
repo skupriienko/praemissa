@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from praemissa_kuleshov_logos_graph.engine import (
+from praemissa.engine import (
     detect_signature_contradictions,
     lint_logos_enthymemes,
     run_praemissa_cascade,

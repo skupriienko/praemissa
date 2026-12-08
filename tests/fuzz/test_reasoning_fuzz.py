@@ -5,13 +5,13 @@ from __future__ import annotations
 import io
 import json
 
-from praemissa_kuleshov_logos_graph.engine import (
+from praemissa.engine import (
     analyze_kuleshov_montage,
     detect_signature_contradictions,
     lint_logos_enthymemes,
     run_praemissa_cascade,
 )
-from praemissa_kuleshov_logos_graph.mcp_server import MAX_MESSAGE_BYTES, serve_stdio
+from praemissa.mcp_server import MAX_MESSAGE_BYTES, serve_stdio
 
 
 def test_fuzz_empty_and_unknown_inputs_never_crash() -> None:

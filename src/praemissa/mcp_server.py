@@ -1,4 +1,4 @@
-"""MCP 2026-07-28 stdio JSON-RPC 2.0 server for praemissa-kuleshov-logos-graph."""
+"""MCP 2026-07-28 stdio JSON-RPC 2.0 server for praemissa."""
 
 from __future__ import annotations
 
@@ -6,14 +6,14 @@ import json
 import sys
 from typing import Any, TextIO
 
-from praemissa_kuleshov_logos_graph import __version__
-from praemissa_kuleshov_logos_graph.engine import (
+from praemissa import __version__
+from praemissa.engine import (
     analyze_kuleshov_montage,
     detect_signature_contradictions,
     lint_logos_enthymemes,
     run_praemissa_cascade,
 )
-from praemissa_kuleshov_logos_graph.license_guard import check_license
+from praemissa.license_guard import check_license
 
 PROTOCOL_VERSION = "2026-07-28"
 MAX_MESSAGE_BYTES = 4 * 1024 * 1024  # 4 MiB guard
@@ -112,7 +112,7 @@ def handle_request(msg: dict[str, Any]) -> dict[str, Any] | None:
             {
                 "protocolVersion": PROTOCOL_VERSION,
                 "capabilities": {"tools": {"listChanged": False}},
-                "serverInfo": {"name": "praemissa-kuleshov-logos-graph", "version": __version__},
+                "serverInfo": {"name": "praemissa", "version": __version__},
             },
         )
 
@@ -183,7 +183,7 @@ def serve_stdio(stdin: TextIO = sys.stdin, stdout: TextIO = sys.stdout) -> int:
 
 
 def main() -> int:
-    """Entry point for praemissa-kuleshov-logos-graph-mcp."""
+    """Entry point for praemissa-mcp."""
     return serve_stdio()
 
 

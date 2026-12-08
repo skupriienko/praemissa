@@ -1,64 +1,102 @@
-# Praemissa Kuleshov Logos Graph
+# praemissa
 
-4-pillar reasoning and rhetoric engine: assumption-DAG cascade, Kuleshov montage analyzer, contradiction detector, and enthymeme linter.
+![Version](https://img.shields.io/badge/version-1.0.1-blue.svg) [![CI](https://github.com/skupriienko/praemissa/actions/workflows/ci.yml/badge.svg)](https://github.com/skupriienko/praemissa/actions/workflows/ci.yml) ![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-blue.svg) ![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-green.svg)
 
-[![CI](https://github.com/skupriienko/praemissa-kuleshov-logos-graph/actions/workflows/ci.yml/badge.svg)](https://github.com/skupriienko/praemissa-kuleshov-logos-graph/actions/workflows/ci.yml) [![Python 3.11+](https://img.shields.io/badge/python-3.11+-3776AB.svg?logo=python&logoColor=white)](https://www.python.org/) [![Zero Dependencies](https://img.shields.io/badge/dependencies-0%20runtime-2ea44f.svg)](pyproject.toml) [![MCP 2026-07-28](https://img.shields.io/badge/MCP-2026--07--28-6f42c1.svg)](https://modelcontextprotocol.io/) [![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE) [![Try Live](https://img.shields.io/badge/Try%20Live-skupriienko.github.io%2F%23ai--lab-ff69b4.svg)](https://skupriienko.github.io/#ai-lab)
-
-## Why It Exists & First-Principles Architecture
-
-Strategic memos, architecture RFCs, and persuasive essays often collapse when a single root assumption fails or when adjacent sections imply unstated contradictions. `praemissa-kuleshov-logos-graph` traces assumption-DAG invalidation cascades, analyzes narrative transition framing (Kuleshov Montage), detects internal contradictions, and lints missing logical premises (enthymemes).
-
-| Module | Responsibility |
-| :--- | :--- |
-| `engine.py` | 4-pillar reasoning & rhetoric engine (Praemissa DAG, Kuleshov Montage, Signature, Logos Linter) |
-| `models.py` | Typed reports (`CascadeResult`, `MontageReport`, `ContradictionReport`, `EnthymemeReport`, `Finding`) |
-| `cli.py` | CLI with `cascade`, `montage`, `contradictions`, `enthymemes`, and `healthcheck` subcommands |
-| `mcp_server.py` | Stdio JSON-RPC 2.0 MCP server (`2026-07-28`) |
-| `license_guard.py` | Open-core license guard |
+Technical specs and multi-step reasoning chains break silently when root assumptions fail, paragraphs contradict each other, or hidden premises go unstated. `praemissa` detects these failures early using assumption-DAG invalidation cascades, Kuleshov montage transition analysis, cross-paragraph contradiction checks, and Logos enthymeme linting.
 
 ## Installation
 
 ```bash
-pip install "git+https://github.com/skupriienko/praemissa-kuleshov-logos-graph.git"
+pip install -e . --no-build-isolation --no-deps
 ```
 
-## CLI Quickstart
+## Verified Quickstart
 
-```bash
-python -m praemissa_kuleshov_logos_graph.cli cascade dag.json --failed root_assumption --json
-python -m praemissa_kuleshov_logos_graph.cli healthcheck --json
-```
-
-## Python API Quickstart
+### Python API (`examples/quickstart.py`)
 
 ```python
-from praemissa_kuleshov_logos_graph import (
+"""Quickstart example for praemissa."""
+from praemissa import (
     analyze_kuleshov_montage,
     detect_signature_contradictions,
+    lint_logos_enthymemes,
+    run_praemissa_cascade,
 )
 
-montage = analyze_kuleshov_montage("Problem statement.\n\nProposed architecture.")
-contradictions = detect_signature_contradictions("Latency is 10ms. Latency is 200ms.")
+
+def main() -> None:
+    cascade = run_praemissa_cascade(
+        nodes={
+            "db_up": {"depends_on": []},
+            "api_ready": {"depends_on": ["db_up"]},
+        },
+        failed_roots=["db_up"],
+    )
+    assert "api_ready" in cascade.invalidated_nodes
+
+    montage = analyze_kuleshov_montage("Latency spiked.\n\nTherefore cache eviction was tuned.")
+    assert montage.paragraph_count == 2
+
+    contra = detect_signature_contradictions("All requests are authenticated. Some requests bypass auth.")
+    assert isinstance(contra.consistent, bool)
+
+    logos = lint_logos_enthymemes("Because the cache hit rate is high, latency must be low.")
+    assert logos.enthymeme_count >= 0
+    print("praemissa quickstart passed:", cascade.invalidated_nodes)
+
+
+if __name__ == "__main__":
+    main()
 ```
 
-## MCP Server Configuration
+Run the verified example:
 
-`praemissa-kuleshov-logos-graph` ships a zero-dependency stdio JSON-RPC 2.0 MCP server (`2026-07-28`) exposing: `praemissa_cascade`, `kuleshov_analyze_montage`, `signature_detect_contradictions`, `logos_lint_enthymemes`.
+```bash
+python examples/quickstart.py
+```
+
+### CLI
+
+```bash
+praemissa --help
+```
+
+Available subcommands: `cascade`, `montage`, `contradictions`, `enthymemes`, `healthcheck`
+
+### MCP Server (Stdio JSON-RPC 2.0)
 
 ```json
 {
   "mcpServers": {
-    "praemissa-kuleshov-logos-graph": {
-      "command": "praemissa-kuleshov-logos-graph-mcp",
+    "praemissa": {
+      "command": "praemissa-mcp",
       "args": []
     }
   }
 }
 ```
 
+## Technical Architecture & Specialist Reference
+
+Full technical specification: [docs/spec.md](docs/spec.md)
+
+- `engine.py` — `run_praemissa_cascade`, `analyze_kuleshov_montage`, `detect_signature_contradictions`, `lint_logos_enthymemes`.
+- `models.py` — `CascadeResult`, `MontageReport`, `ContradictionReport`, `EnthymemeReport`, `Finding`.
+
+### Verification
+
+```bash
+pytest -q
+```
+
+## When NOT to Use
+
+Do not use `praemissa` for formal theorem proving in Coq/Lean or for natural-language generation.
+
+## Maintainer
+
+Serhii Kupriienko (@skupriienko) — https://github.com/skupriienko · https://skupriienko.github.io/
+
 ## License
 
-Licensed under **Apache-2.0** (see [LICENSE](LICENSE)).
-
-- **Community Seed Tier:** Free for individuals, open-source projects, and organizations with `<200 employees` and `<$10M` annual revenue.
-- **Commercial & Enterprise SLA:** Organizations exceeding those thresholds or requiring priority support, custom integrations, or compliance SLAs should review [LICENSE-COMMERCIAL.md](LICENSE-COMMERCIAL.md).
+Licensed under **Apache-2.0**. See [LICENSE](LICENSE) for details.

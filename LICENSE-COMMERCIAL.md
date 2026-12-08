@@ -1,6 +1,6 @@
 # Commercial License & Community Grant (`LICENSE-COMMERCIAL.md`)
 
-**Copyright (c) 2026 Serhii Kupriienko (`praemissa-kuleshov-logos-graph`). All rights reserved.**
+**Copyright (c) 2026 Serhii Kupriienko (`praemissa`). All rights reserved.**
 
 This repository operates under an **Open-Core Dual-Contour Model** combining an open-source core (**`Apache-2.0`**, [`LICENSE`](LICENSE)) with a commercial **Common Paper Software License Agreement (Version 1.0)** Cover Page (`$189/mo` Enterprise tier).
 
@@ -14,7 +14,7 @@ Local CLI commands (`cascade`, `montage`, `contradictions`, `enthymemes`, `healt
 
 ## 2. Commercial Tiers (Common Paper SLA v1.0)
 
-- **Community Seed Grant (`$0/mo`, `< 200` Employees):** Free self-hosted use of `praemissa-kuleshov-logos-graph-mcp` (`PRAEMISSA_GATE_ENFORCE_LICENSE=0`) for individuals, OSS maintainers, academics, and organizations with `< 200` employees and `< $10M USD` annual gross revenue.
+- **Community Seed Grant (`$0/mo`, `< 200` Employees):** Free self-hosted use of `praemissa-mcp` (`PRAEMISSA_GATE_ENFORCE_LICENSE=0`) for individuals, OSS maintainers, academics, and organizations with `< 200` employees and `< $10M USD` annual gross revenue.
 - **Enterprise Subscription (`$189.00/mo` per Workspace / Gateway):** Required for organizations with `>= 200` employees or `>= $10M USD` revenue, or managed multi-tenant hosting (`praemissa_gate_live_...` key when `PRAEMISSA_GATE_ENFORCE_LICENSE=1`).
 - **General Cap Amount:** 100% of fees paid in the prior 12 months (or `$100.00 USD` for Community Seed use).
 

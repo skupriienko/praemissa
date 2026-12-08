@@ -4,13 +4,13 @@ from __future__ import annotations
 
 import pytest
 
-from praemissa_kuleshov_logos_graph.engine import (
+from praemissa.engine import (
     analyze_kuleshov_montage,
     detect_signature_contradictions,
     lint_logos_enthymemes,
     run_praemissa_cascade,
 )
-from praemissa_kuleshov_logos_graph.license_guard import check_license
+from praemissa.license_guard import check_license
 
 
 def test_praemissa_invalidation_cascade_propagates() -> None:

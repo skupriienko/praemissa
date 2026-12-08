@@ -1,4 +1,4 @@
-"""Open-core license guard for praemissa-kuleshov-logos-graph."""
+"""Open-core license guard for praemissa."""
 
 from __future__ import annotations
 

@@ -6,7 +6,7 @@ import re
 from collections import deque
 from typing import Any
 
-from praemissa_kuleshov_logos_graph.models import (
+from praemissa.models import (
     CascadeResult,
     ContradictionReport,
     EnthymemeReport,
