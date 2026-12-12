@@ -1,10 +1,10 @@
 [build-system]
-requires = ["setuptools>=61.0"]
+requires = ["setuptools>=75.0.0"]
 build-backend = "setuptools.build_meta"
 
 [project]
 name = "praemissa"
-version = "1.0.1"
+version = "1.0.2"
 description = "Detect hidden logic failures before they ship: assumption-DAG invalidation cascades, Kuleshov rhetorical montage analysis, cross-paragraph contradiction detection, and Logos enthymeme linting."
 readme = "README.md"
 authors = [
