@@ -56,9 +56,7 @@ _NEGATIVE_RE = re.compile(
     r"\b([A-Za-z][A-Za-z0-9_-]{2,})\s+(must not|never|is not|are not|cannot|will not|mustn't|can't)\b",
     re.IGNORECASE,
 )
-_ENTHYMEME_RE = re.compile(
-    r"(?i)\b(therefore|thus|hence|consequently|because|since)\b[,:]?\s+([^.!?]+[.!?]?)"
-)
+_ENTHYMEME_RE = re.compile(r"(?i)\b(therefore|thus|hence|consequently|because|since)\b[,:]?\s+([^.!?]+[.!?]?)")
 
 
 def _split_paragraphs(text: str) -> list[str]:
@@ -237,9 +235,7 @@ def detect_signature_contradictions(text: str) -> ContradictionReport:
                 Finding(
                     code="SIGNATURE_CLAIM_CONTRADICTION",
                     severity=Severity.ERROR,
-                    message=(
-                        f"Contradictory claims for '{subj}': P{aff[0]} ('{aff[2]}') vs P{neg[0]} ('{neg[2]}')."
-                    ),
+                    message=(f"Contradictory claims for '{subj}': P{aff[0]} ('{aff[2]}') vs P{neg[0]} ('{neg[2]}')."),
                     pillar="signature",
                     location=f"P{aff[0]}/P{neg[0]}",
                 )

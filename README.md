@@ -16,6 +16,7 @@ pip install -e . --no-build-isolation --no-deps
 
 ```python
 """Quickstart example for praemissa."""
+
 from praemissa import (
     analyze_kuleshov_montage,
     detect_signature_contradictions,
