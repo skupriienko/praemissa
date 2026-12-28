@@ -90,11 +90,13 @@ Full technical specification: [docs/spec.md](docs/spec.md), [docs/ARCHITECTURE.m
 
 ## Competitive Comparison Matrix
 
-| Capability | `praemissa` | Formal Provers (Coq/Lean) | LLM Review |
-| :--- | :---: | :---: | :---: |
-| Assumption-DAG invalidation cascades | Yes | Heavy spec | Non-deterministic |
-| Cross-paragraph contradiction checks | Yes | No | Unreliable |
-| Zero-dep CLI + MCP server | Yes | No | No |
+| Capability | `praemissa` | `toulmin-argument` | `Toulmini` (MCP) | `oAMF` | Formal Provers (`Lean`/`Coq`) |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| Assumption-DAG invalidation cascades | Yes | No | No | No | Heavy spec |
+| Kuleshov montage transitions | Yes | No | No | No | No |
+| Cross-paragraph contradiction checks | Yes | No | No | Partial | Yes (formal) |
+| Logos enthymeme linting | Yes | Manual schema | Prompted loop | ML pipelines | No |
+| Zero-dep CLI + Stdio MCP server | Yes | Library only | MCP server | Research platform | Heavy toolchain |
 
 - `engine.py` — `run_praemissa_cascade`, `analyze_kuleshov_montage`, `detect_signature_contradictions`, `lint_logos_enthymemes`.
 - `models.py` — `CascadeResult`, `MontageReport`, `ContradictionReport`, `EnthymemeReport`, `Finding`.
