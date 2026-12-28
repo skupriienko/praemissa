@@ -2,6 +2,10 @@
 
 ![Version](https://img.shields.io/badge/version-1.0.1-blue.svg) [![CI](https://github.com/skupriienko/praemissa/actions/workflows/ci.yml/badge.svg)](https://github.com/skupriienko/praemissa/actions/workflows/ci.yml) ![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-blue.svg) ![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-green.svg)
 
+
+`praemissa` is a deterministic, zero-runtime-dependency local verification engine with CLI and stdio MCP interfaces.
+
+## The Problem
 Technical specs and multi-step reasoning chains break silently when root assumptions fail, paragraphs contradict each other, or hidden premises go unstated. `praemissa` detects these failures early using assumption-DAG invalidation cascades, Kuleshov montage transition analysis, cross-paragraph contradiction checks, and Logos enthymeme linting.
 
 ## Installation
@@ -10,7 +14,10 @@ Technical specs and multi-step reasoning chains break silently when root assumpt
 pip install -e . --no-build-isolation --no-deps
 ```
 
-## Verified Quickstart
+## Quickstart
+
+See below for `praemissa` details and runnable verification examples.
+
 
 ### Python API (`examples/quickstart.py`)
 
@@ -79,7 +86,15 @@ Available subcommands: `cascade`, `montage`, `contradictions`, `enthymemes`, `he
 
 ## Technical Architecture & Specialist Reference
 
-Full technical specification: [docs/spec.md](docs/spec.md)
+Full technical specification: [docs/spec.md](docs/spec.md), [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md), [docs/COMPETITIVE_RESEARCH.md](docs/COMPETITIVE_RESEARCH.md).
+
+## Competitive Comparison Matrix
+
+| Capability | `praemissa` | Formal Provers (Coq/Lean) | LLM Review |
+| :--- | :---: | :---: | :---: |
+| Assumption-DAG invalidation cascades | Yes | Heavy spec | Non-deterministic |
+| Cross-paragraph contradiction checks | Yes | No | Unreliable |
+| Zero-dep CLI + MCP server | Yes | No | No |
 
 - `engine.py` — `run_praemissa_cascade`, `analyze_kuleshov_montage`, `detect_signature_contradictions`, `lint_logos_enthymemes`.
 - `models.py` — `CascadeResult`, `MontageReport`, `ContradictionReport`, `EnthymemeReport`, `Finding`.
