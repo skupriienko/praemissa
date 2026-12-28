@@ -19,7 +19,7 @@ from praemissa.engine import (
 def _build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="praemissa",
-        description="BWI Reasoning & Rhetoric Suite (Praemissa DAG, Montage, Signature, Logos)",
+        description="Reasoning & Rhetoric Suite (Praemissa DAG, Montage, Signature, Logos)",
     )
     parser.add_argument("--version", action="version", version=f"%(prog)s {__version__}")
     sub = parser.add_subparsers(dest="command", required=True)

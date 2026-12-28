@@ -1,6 +1,6 @@
 ---
 name: praemissa
-description: Zero-dependency BWI Reasoning & Rhetoric Suite: Praemissa assumption-DAG invalidation cascade, Kuleshov Montage transition analyzer, Signature contradiction detector, and Logos enthymeme linter.
+description: Zero-dependency Reasoning & Rhetoric Suite: Praemissa assumption-DAG invalidation cascade, Kuleshov Montage transition analyzer, Signature contradiction detector, and Logos enthymeme linter.
 ---
 
 # Skill: Praemissa + Kuleshov Montage + Signature + Logos

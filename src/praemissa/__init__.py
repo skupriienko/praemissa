@@ -1,4 +1,4 @@
-"""BWI Reasoning & Rhetoric Suite: Praemissa, Kuleshov Montage, Signature, Logos."""
+"""Reasoning & Rhetoric Suite: Praemissa, Kuleshov Montage, Signature, Logos."""
 
 from __future__ import annotations
 
